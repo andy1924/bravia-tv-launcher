@@ -2541,16 +2541,16 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         RelativeLayout.LayoutParams clockParams = (RelativeLayout.LayoutParams) clock.getLayoutParams();
         clockParams.removeRule(RelativeLayout.ALIGN_PARENT_START);
         clockParams.removeRule(RelativeLayout.START_OF);
-        clockParams.addRule(RelativeLayout.CENTER_HORIZONTAL);
-        clockParams.width = ViewGroup.LayoutParams.WRAP_CONTENT;
+        clockParams.width = ViewGroup.LayoutParams.MATCH_PARENT;
         clockParams.setMarginEnd(0);
-        clockParams.topMargin = Math.round(20 * density);
+        clockParams.topMargin = Math.round(10 * density);
         clock.setLayoutParams(clockParams);
         clock.setGravity(Gravity.CENTER_HORIZONTAL);
 
         ScenicTextClock time = findViewById(R.id.clock);
         LinearLayout timeRow = (LinearLayout) time.getParent();
         timeRow.setGravity(Gravity.CENTER_HORIZONTAL);
+        time.setSingleLine(true);
         float clockSize = Math.max(38f, Math.min(168f,
                 getResources().getConfiguration().screenHeightDp * 0.31f));
         time.setTextSize(clockSize);
